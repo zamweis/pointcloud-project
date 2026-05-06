@@ -1,31 +1,41 @@
 import open3d as o3d
+import argparse
+import os
 
 
-# 1. Laden
 def load_pointcloud(path):
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"File not found: {path}")
     return o3d.io.read_point_cloud(path)
 
 
-# 2. Downsampling
 def downsample(pcd, voxel_size=0.01):
     return pcd.voxel_down_sample(voxel_size)
 
 
-# 3. Noise Removal
 def denoise(pcd, nb_neighbors=20, std_ratio=2.0):
     cl, ind = pcd.remove_statistical_outlier(nb_neighbors, std_ratio)
     return pcd.select_by_index(ind)
 
 
-# 4. Visualisierung
-def show(pcd, title="PointCloud"):
+def show(pcd, title):
     print(title)
-    o3d.visualization.draw_geometries([pcd])
+    print("Points:", len(pcd.points))
+
+    vis = o3d.visualization.Visualizer()
+    vis.create_window(window_name=title)
+
+    vis.add_geometry(pcd)
+    vis.run()
+    vis.destroy_window()
 
 
-# 5. Pipeline
 def main():
-    path = "data/bunny.ply"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", required=True)
+    args = parser.parse_args()
+
+    path = args.input
 
     pcd = load_pointcloud(path)
     show(pcd, "Original")
