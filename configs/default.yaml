@@ -1,0 +1,9 @@
+dataset: bunny
+
+filters:
+  voxel: 0.01
+  denoise: true
+
+clustering:
+  eps: 0.02
+  min_points: 10
