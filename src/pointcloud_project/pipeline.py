@@ -26,3 +26,14 @@ def run_from_config(cfg):
 
     pcd = colorize_clusters(pcd, labels)
     show(pcd, "Clustered")
+'''
+    if cfg["registration"]:
+        source_path = get_dataset_path(cfg["source"])
+        target_path = get_dataset_path(cfg["target"])
+        source_pcd = pcd
+        target_pcd = load_pointcloud(target_path)
+
+        transformation, _ = icp_registration(source_pcd, target_pcd)
+        pcd.transform(transformation)
+        show(pcd, "Registered")
+'''

@@ -1,0 +1,4 @@
+- pipeline.run_from_config(cfg) is the only entry point
+- pcd is always the working point cloud
+- do not reload datasets inside pipeline steps
+- transformations are applied in-place

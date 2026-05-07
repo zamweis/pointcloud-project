@@ -10,6 +10,7 @@ src/pointcloud_project/downloader.py
 src/pointcloud_project/filters.py
 src/pointcloud_project/io.py
 src/pointcloud_project/pipeline.py
+src/pointcloud_project/view.py
 src/pointcloud_project/visualization.py
 src/pointcloud_project.egg-info/PKG-INFO
 src/pointcloud_project.egg-info/SOURCES.txt
